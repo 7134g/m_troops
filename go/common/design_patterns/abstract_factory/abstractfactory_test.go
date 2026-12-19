@@ -5,7 +5,7 @@ func getMainAndDetail(factory DAOFactory) {
 	factory.CreateOrderDetailDAO().SaveOrderDetail()
 }
 
-func ExampleRdbFactory() {
+func ExampleRDBDAOFactory() {
 	var factory DAOFactory
 	factory = &RDBDAOFactory{}
 	getMainAndDetail(factory)
@@ -14,7 +14,7 @@ func ExampleRdbFactory() {
 	// rdb detail save
 }
 
-func ExampleXmlFactory() {
+func ExampleXMLDAOFactory() {
 	var factory DAOFactory
 	factory = &XMLDAOFactory{}
 	getMainAndDetail(factory)

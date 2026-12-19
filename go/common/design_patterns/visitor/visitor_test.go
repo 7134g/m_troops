@@ -1,6 +1,6 @@
 package visitor
 
-func ExampleRequestVisitor() {
+func Example_requestVisitor() {
 	c := &CustomerCol{}
 	c.Add(NewEnterpriseCustomer("A company"))
 	c.Add(NewEnterpriseCustomer("B company"))
@@ -12,7 +12,7 @@ func ExampleRequestVisitor() {
 	// serving individual customer bob
 }
 
-func ExampleAnalysis() {
+func Example_analysisVisitor() {
 	c := &CustomerCol{}
 	c.Add(NewEnterpriseCustomer("A company"))
 	c.Add(NewIndividualCustomer("bob"))

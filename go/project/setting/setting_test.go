@@ -4,23 +4,23 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	rdsV8 "github.com/go-redis/redis/v8"
+	"github.com/redis/go-redis/v9"
 	"testing"
 	"time"
 )
 
-var rds *rdsV8.Client
+var rds *redis.Client
 
 func init() {
 	fmt.Println("=====================> test")
-	rds = rdsV8.NewClient(&rdsV8.Options{
-		Addr:         "127.0.0.1:6379",
-		DB:           0,
-		ReadTimeout:  2 * time.Minute,
-		WriteTimeout: 1 * time.Minute,
-		PoolTimeout:  2 * time.Minute,
-		IdleTimeout:  10 * time.Minute,
-		PoolSize:     1000,
+	rds = redis.NewClient(&redis.Options{
+		Addr:            "127.0.0.1:6379",
+		DB:              0,
+		ReadTimeout:     2 * time.Minute,
+		WriteTimeout:    1 * time.Minute,
+		PoolTimeout:     2 * time.Minute,
+		ConnMaxIdleTime: 10 * time.Minute,
+		PoolSize:        1000,
 	})
 	rds.HSet(context.Background(), "setting:test", "test_int_64", int64(1))
 	rds.Publish(context.Background(), "setting:pub_sub:test", "update")

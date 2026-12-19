@@ -2,7 +2,7 @@ package decorator
 
 import "fmt"
 
-func ExampleDecorator() {
+func Example_decorator() {
 	var c Component = &ConcreteComponent{}
 	c = WarpAddDecorator(c, 10)
 	c = WarpMulDecorator(c, 8)

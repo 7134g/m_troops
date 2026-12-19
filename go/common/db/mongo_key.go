@@ -1,9 +1,9 @@
 package db
 
-import "go.mongodb.org/mongo-driver/bson/primitive"
+import "go.mongodb.org/mongo-driver/v2/bson"
 
 type idType interface {
-	int64 | primitive.ObjectID | string
+	int64 | bson.ObjectID | string
 }
 
 func checkID[D idType](id D) D {
@@ -16,9 +16,9 @@ func checkID[D idType](id D) D {
 		}
 
 		return id
-	case *primitive.ObjectID:
-		if primitive.NilObjectID == *v {
-			*v = primitive.NewObjectID()
+	case *bson.ObjectID:
+		if bson.NilObjectID == *v {
+			*v = bson.NewObjectID()
 		}
 		return id
 	default:

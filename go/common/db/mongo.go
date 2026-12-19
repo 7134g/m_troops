@@ -3,10 +3,10 @@ package db
 import (
 	"context"
 	"fmt"
-	"go.mongodb.org/mongo-driver/event"
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
-	"go.mongodb.org/mongo-driver/mongo/readpref"
+	"go.mongodb.org/mongo-driver/v2/event"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/mongo/readpref"
 	"log"
 	"time"
 )
@@ -37,11 +37,11 @@ func NewMongoDBInstance(config *MongodbConfig) (*mongo.Client, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	// 建立连接
-	client, err := mongo.Connect(ctx,
+	client, err := mongo.Connect(
 		options.Client().
 			// 连接地址
 			ApplyURI(config.URI).
-			SetMonitor(monitor).SetTimeout(time.Second*10).
+			SetMonitor(monitor).SetTimeout(time.Second * 10).
 			// 设置连接数
 			SetMaxPoolSize(20))
 	if err != nil {

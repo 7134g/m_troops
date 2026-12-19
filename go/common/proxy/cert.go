@@ -5,7 +5,7 @@ import (
 	"crypto/rsa"
 	"crypto/x509"
 	"encoding/pem"
-	"github.com/google/martian/mitm"
+	"github.com/google/martian/v3/mitm"
 	"os"
 	"time"
 )

@@ -1,6 +1,6 @@
 package chain
 
-func ExampleChain() {
+func Example_chain() {
 	c1 := NewProjectManagerChain()
 	c2 := NewDepManagerChain()
 	c3 := NewGeneralManagerChain()

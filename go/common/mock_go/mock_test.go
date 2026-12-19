@@ -2,7 +2,7 @@ package mock_go
 
 import (
 	"errors"
-	"github.com/golang/mock/gomock"
+	"go.uber.org/mock/gomock"
 	"testing"
 )
 

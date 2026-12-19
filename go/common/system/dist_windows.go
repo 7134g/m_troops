@@ -2,8 +2,8 @@ package system
 
 import (
 	"fmt"
-	"github.com/shirou/gopsutil/disk"
-	"github.com/shirou/gopsutil/host"
+	"github.com/shirou/gopsutil/v4/disk"
+	"github.com/shirou/gopsutil/v4/host"
 	"golang.org/x/exp/mmap"
 	"log"
 	"os"

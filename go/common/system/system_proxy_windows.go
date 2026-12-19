@@ -46,11 +46,11 @@ type INTERNET_PER_CONN_OPTION_LIST struct {
 func SetProxy(proxy string) error {
 	winInet, err := syscall.LoadLibrary("Wininet.dll")
 	if err != nil {
-		return fmt.Errorf(fmt.Sprintf("LoadLibrary Wininet.dll Error: %s", err))
+		return fmt.Errorf("LoadLibrary Wininet.dll Error: %s", err)
 	}
 	InternetSetOptionW, err := syscall.GetProcAddress(winInet, "InternetSetOptionW")
 	if err != nil {
-		return fmt.Errorf(fmt.Sprintf("GetProcAddress InternetQueryOptionW Error: %s", err))
+		return fmt.Errorf("GetProcAddress InternetQueryOptionW Error: %s", err)
 	}
 
 	options := [3]INTERNET_PER_CONN_OPTION{}

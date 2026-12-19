@@ -2,7 +2,7 @@ package handler
 
 import (
 	"demo/app/meeting/api/internal/svc"
-	"demo/common/ws"
+	"github.com/7134g/m_troops/go/common/ws"
 	"github.com/zeromicro/go-zero/rest"
 	"net/http"
 )
@@ -15,7 +15,7 @@ func RegisterHandlersWS(server *rest.Server, serverCtx *svc.ServiceContext) {
 		Method: http.MethodGet,
 		Path:   "/ws",
 		Handler: func(w http.ResponseWriter, r *http.Request) {
-			ws.ServeWs(hub, w, r)
+			_ = ws.DefaultServeWs(hub, w, r)
 		},
 	})
 }
